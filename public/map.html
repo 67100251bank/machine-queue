@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>แผนผังช็อป IE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<!-- แผนผังช็อปแบบสด (วาดตาม img/layout.jpg) สีเครื่องตามสถานะตอนนี้ คลิกเครื่องเพื่อไปจอง -->
+<body data-title="mapTitle">
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="./">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" fill="#f5ab28"/>
+          <path d="M24 11l3 4h5l1 5 4 3-2 5 2 5-4 3-1 5h-5l-3 4-3-4h-5l-1-5-4-3 2-5-2-5 4-3 1-5h5z" fill="#1c1f1f"/>
+          <circle cx="24" cy="24" r="6" fill="#f5ab28"/>
+        </svg>
+        <span><b data-i18n="mapTitle"></b><small data-i18n="back"></small></span>
+      </a>
+      <div class="clock" id="clock"></div>
+      <a class="ghost link-btn hdr-link" href="guide.html" data-i18n="guideLink"></a>
+      <a class="ghost link-btn hdr-link" href="board.html" target="_blank" data-i18n="boardLink"></a>
+      <button class="ghost lang" id="lang" type="button" data-i18n="langBtn" data-i18n-aria="langLabel"></button>
+    </div>
+  </header>
+
+  <main class="wrap mapp">
+    <div class="panel map-box"><div class="map-scroll" id="map"></div></div>
+    <div class="map-foot">
+      <div class="legend" id="legend"></div>
+      <span class="small" id="upd"></span>
+    </div>
+  </main>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/status.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/anim.js"></script>
+</body>
+</html>

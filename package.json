@@ -1,0 +1,18 @@
+{
+  "name": "machine-queue-ie-up",
+  "version": "1.0.0",
+  "description": "ระบบจองคิวเครื่องจักร ช็อป IE คณะวิศวกรรมศาสตร์ มหาวิทยาลัยพะเยา (กลุ่ม 7)",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "(for i in $(seq 50); do curl -s -o /dev/null localhost:${PORT:-3000} && break; sleep 0.2; done; grep -qi microsoft /proc/version && explorer.exe http://localhost:${PORT:-3000}) >/dev/null 2>&1 & TZ=Asia/Bangkok node server.js",
+    "dev": "TZ=Asia/Bangkok node --watch server.js",
+    "test": "TZ=Asia/Bangkok node --test test/rules.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ระบบจองคิวเครื่องจักร ช็อป IE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ส่วนหัว -->
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="./">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" fill="#f5ab28"/>
+          <path d="M24 11l3 4h5l1 5 4 3-2 5 2 5-4 3-1 5h-5l-3 4-3-4h-5l-1-5-4-3 2-5-2-5 4-3 1-5h5z" fill="#1c1f1f"/>
+          <circle cx="24" cy="24" r="6" fill="#f5ab28"/>
+        </svg>
+        <span><b data-i18n="brand"></b><small data-i18n="brandSub"></small></span>
+      </a>
+      <nav class="tabs" id="tabs" role="tablist" hidden>
+        <button role="tab" data-t="book" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg><span data-i18n="tabBook"></span></button>
+        <button role="tab" data-t="mine" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 7h16v10H4zM8 7V5h8v2M9 12h6"/></svg><span data-i18n="tabMine"></span></button>
+        <button role="tab" data-t="check" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg><span data-i18n="tabCheck"></span></button>
+        <button role="tab" data-t="staff" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c1-4 4-6 8-6s7 2 8 6"/></svg><span data-i18n="tabStaff"></span></button>
+      </nav>
+      <div class="clock" id="clock"></div>
+      <a class="ghost link-btn hdr-link" href="guide.html" data-i18n="guideLink"></a>
+      <a class="ghost link-btn hdr-link" href="map.html" data-i18n="mapLink"></a>
+      <a class="ghost link-btn hdr-link" href="board.html" target="_blank" data-i18n="boardLink"></a>
+      <button class="ghost lang" id="lang" type="button" data-i18n="langBtn" data-i18n-aria="langLabel"></button>
+      <div class="who" id="who" hidden><span id="whoname"></span><button class="ghost" id="logout" type="button" data-i18n="logout"></button></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ===== เข้าสู่ระบบ ===== -->
+    <section id="p-login" hidden>
+      <div class="panel narrow">
+        <h2 data-i18n="login"></h2>
+        <div class="seg" id="lseg">
+          <button type="button" data-lm="student" aria-pressed="true" data-i18n="student"></button>
+          <button type="button" data-lm="staff" aria-pressed="false" data-i18n="staff"></button>
+        </div>
+        <form id="lstu" novalidate>
+          <div class="field"><label for="lnm" data-i18n="fullName"></label><input type="text" id="lnm" autocomplete="name" data-i18n-ph="namePh"></div>
+          <div class="field"><label for="lsid" data-i18n="sid"></label><input type="text" id="lsid" inputmode="numeric" maxlength="8" data-i18n-ph="sidPh"><span class="count" id="lsidc">0/8</span></div>
+          <button class="go" type="submit" data-i18n="login"></button>
+        </form>
+        <form id="lstf" novalidate hidden>
+          <div class="field"><label for="lpin" data-i18n="staffPin"></label><input type="password" id="lpin" autocomplete="current-password" placeholder="STAFF_PIN"></div>
+          <button class="go" type="submit" data-i18n="login"></button>
+        </form>
+        <div class="result" id="lres" role="status"></div>
+      </div>
+    </section>
+
+    <!-- ===== แท็บ 1: จองคิว ===== -->
+    <section id="p-book" hidden>
+      <form class="panel bookp" id="f" novalidate>
+        <fieldset>
+          <legend><span>1</span><i data-i18n="lgDay"></i></legend>
+          <div class="days" id="days"></div>
+        </fieldset>
+        <fieldset>
+          <legend><span>2</span><i data-i18n="lgMc"></i></legend>
+          <div class="mcs" id="mcs"></div>
+        </fieldset>
+        <fieldset>
+          <legend><span>3</span><i data-i18n="lgTime"></i></legend>
+          <div class="slots" id="slots"></div>
+        </fieldset>
+        <button class="go" id="go" type="button" disabled></button>
+      </form>
+    </section>
+
+    <!-- ===== แท็บ 2: คิวของฉัน ===== -->
+    <section id="p-mine" hidden>
+      <div class="panel narrow">
+        <h2 data-i18n="mineTitle"></h2>
+        <div class="field"><label for="msid" data-i18n="sid"></label><input type="text" id="msid" inputmode="numeric" maxlength="8" data-i18n-ph="sidPhLong"></div>
+      </div>
+      <div class="tickets" id="mlist"></div>
+    </section>
+
+    <!-- ===== แท็บ 3: เช็กอิน (QR ที่เครื่องพามาที่ /?checkin=L1) ===== -->
+    <section id="p-check" hidden>
+      <div class="panel narrow center">
+        <div class="qr-art" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><rect x="6" y="6" width="108" height="108" rx="18" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="20 14"/><g fill="currentColor"><rect x="30" y="30" width="22" height="22" rx="3"/><rect x="68" y="30" width="22" height="22" rx="3"/><rect x="30" y="68" width="22" height="22" rx="3"/><rect x="68" y="68" width="8" height="8"/><rect x="82" y="82" width="8" height="8"/><rect x="68" y="82" width="8" height="8"/><rect x="82" y="68" width="8" height="8"/></g><line class="scan" x1="20" x2="100" y1="60" y2="60" stroke="#f5ab28" stroke-width="4" stroke-linecap="round"/></svg>
+        </div>
+        <h2 data-i18n="checkTitle"></h2>
+        <p class="small" id="checkp"></p>
+        <div class="mcs compact" id="cmcs"></div>
+        <div class="field"><label for="csid" data-i18n="sid"></label><input type="text" id="csid" inputmode="numeric" maxlength="8" data-i18n-ph="sidPhLong"></div>
+        <button class="go" id="cgo" type="button" data-i18n="checkGo"></button>
+        <div class="result" id="cres" role="status"></div>
+      </div>
+    </section>
+
+    <!-- ===== แท็บ 4: เจ้าหน้าที่ ===== -->
+    <section id="p-staff" hidden>
+      <div class="panel staff-bar">
+        <div class="field"><label for="pin" data-i18n="staffPin"></label><input type="password" id="pin" placeholder="STAFF_PIN"></div>
+        <div class="field"><label for="sdate" data-i18n="sdate"></label><input type="date" id="sdate"></div>
+        <button class="go small-go" id="sgo" type="button" data-i18n="view"></button>
+        <a class="ghost small-go link-btn" href="qr.html" target="_blank" data-i18n="printQr"></a>
+      </div>
+      <div class="stats wide" id="sstats"></div>
+      <div class="charts">
+        <div class="panel"><h2 data-i18n="chMc"></h2><div class="chart"><canvas id="chMc"></canvas></div></div>
+        <div class="panel"><h2 data-i18n="chHr"></h2><div class="chart"><canvas id="chHr"></canvas></div></div>
+      </div>
+      <div class="panel"><div class="table" id="slist"></div></div>
+    </section>
+  </main>
+
+  <!-- หน้าต่างยืนยันจองสำเร็จ (ตั๋วคิว) -->
+  <div class="modal" id="modal" hidden>
+    <div class="ticket big" role="dialog" aria-modal="true" aria-labelledby="mt">
+      <div class="t-top"><span class="ok-dot">✓</span><h2 id="mt" data-i18n="booked"></h2></div>
+      <div id="mbody"></div>
+      <button class="go" id="mclose" type="button" data-i18n="done"></button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.3/confetti.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/status.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/anim.js"></script>
+</body>
+</html>
